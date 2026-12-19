@@ -94,11 +94,7 @@ export function RecipeForm({ initial, folders, recipeId, kicker, saveLabel = "sa
             <div className="step-row">
               <GrowingTextarea className="step-text" aria-label={`Step ${i + 1}`} value={s.text} onChange={(e) => setStep(i, { text: e.target.value })} rows={2} />
               <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
-                <label className="step-timer">
-                  timer
-                  <input type="number" min={0} max={1440} step="any" inputMode="decimal" value={s.timer_minutes ?? ""} onChange={(e) => setStep(i, { timer_minutes: e.target.value ? Number(e.target.value) : null })} aria-label={`Timer minutes, step ${i + 1}`} />
-                  min
-                </label>
+                <StepTimerField step={i + 1} minutes={s.timer_minutes} onChange={(timer_minutes) => setStep(i, { timer_minutes })} />
                 <button type="button" className="icon-button" aria-label={`Remove step ${i + 1}`} onClick={() => set("steps", r.steps.filter((_, j) => j !== i))}>✕</button>
               </div>
             </div>
@@ -157,4 +153,31 @@ function GrowingTextarea(props: ComponentProps<"textarea"> & { value: string }) 
     return () => observer.disconnect();
   }, [props.value]);
   return <textarea ref={ref} {...props} />;
+}
+
+/** A step's timer: hidden behind "+ timer" until the step has one. */
+function StepTimerField({ step, minutes, onChange }: { step: number; minutes: number | null; onChange: (minutes: number | null) => void }) {
+  const [adding, setAdding] = useState(false);
+  if (minutes === null && !adding) {
+    return (
+      <button type="button" className="link-button step-timer-add" onClick={() => setAdding(true)} aria-label={`Add a timer to step ${step}`}>
+        + timer
+      </button>
+    );
+  }
+  return (
+    <label className="step-timer">
+      timer
+      <input
+        type="number" min={0} max={1440} step="any" inputMode="decimal"
+        autoFocus={adding && minutes === null}
+        value={minutes ?? ""}
+        onChange={(e) => onChange(e.target.value ? Number(e.target.value) : null)}
+        // Leaving it empty puts the "+ timer" link back.
+        onBlur={(e) => { if (!e.target.value) { onChange(null); setAdding(false); } }}
+        aria-label={`Timer minutes, step ${step}`}
+      />
+      min
+    </label>
+  );
 }
