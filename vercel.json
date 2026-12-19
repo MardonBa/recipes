@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/video.py": {
+      "maxDuration": 300,
+      "memory": 2048,
+      "excludeFiles": "{node_modules/**,.next/**,src/**,public/**,supabase/**,scripts/**}"
+    }
+  }
+}

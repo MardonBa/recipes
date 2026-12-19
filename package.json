@@ -1,0 +1,31 @@
+{
+  "name": "recipes",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n next,video -c yellow,cyan \"next dev\" \"npm:dev:video\"",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "dev:next": "next dev",
+    "dev:video": "uv run --python 3.12 --with-requirements requirements.txt python scripts/dev_video.py",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^10.1.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5"
+  }
+}
