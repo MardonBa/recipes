@@ -50,7 +50,7 @@ async function fetchHtml(start: URL): Promise<{ html: string; url: URL }> {
       redirect: "manual",
       signal: AbortSignal.timeout(15_000),
       headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; LarderRecipeImporter/1.0)",
+        "User-Agent": "Mozilla/5.0 (compatible; RecipesImporter/1.0)",
         Accept: "text/html,application/xhtml+xml",
       },
     });

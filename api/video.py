@@ -68,17 +68,17 @@ def _pick_entry(info: dict) -> dict:
 # If two requests race, the loser's upload is refused as a duplicate name and
 # it waits on the winner's file instead. Gemini deletes uploads after 48 hours.
 
-FILE_PREFIX = "larder-"
+FILE_PREFIX = "recipes-"
 MIN_REMAINING = 30 * 60  # don't hand out a file with under 30 minutes to live
 PROCESSING_TIMEOUT = 180
 
 
 def file_name_for(entry: dict, url: str) -> str:
-    """files/larder-<32 hex>: lowercase alphanumerics and dashes, 39 characters (Gemini allows 40)."""
+    """files/recipes-<31 hex>: lowercase alphanumerics and dashes, 39 characters (Gemini allows 40)."""
     site = (entry.get("extractor_key") or entry.get("extractor") or "").lower()
     video_id = entry.get("id")
     key = f"{site}:{video_id}" if site and video_id else (entry.get("webpage_url") or url)
-    return "files/" + FILE_PREFIX + hashlib.sha256(key.encode()).hexdigest()[:32]
+    return "files/" + FILE_PREFIX + hashlib.sha256(key.encode()).hexdigest()[:31]
 
 
 def _client():
@@ -168,7 +168,7 @@ def fetch(url: str) -> dict:
     import yt_dlp
 
     youtube = _is_youtube(url)
-    workdir = tempfile.mkdtemp(prefix="larder-", dir="/tmp" if os.path.isdir("/tmp") else None)
+    workdir = tempfile.mkdtemp(prefix="recipes-", dir="/tmp" if os.path.isdir("/tmp") else None)
     try:
         opts = {
             "outtmpl": os.path.join(workdir, "video.%(ext)s"),

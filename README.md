@@ -1,4 +1,4 @@
-# Larder
+# Recipes
 
 A recipe box for two. Paste a TikTok, an Instagram reel, a YouTube video or a recipe blog, and Gemini writes the recipe down: it reads the caption, listens to the audio and reads what's on screen. You give the draft a once-over, then save it.
 
@@ -34,7 +34,7 @@ flowchart LR
    - Authorized redirect URI: the callback URL shown on Supabase's Google provider page (`https://<project>.supabase.co/auth/v1/callback`).
    - Paste the client ID and secret into Supabase.
 4. **Authentication → URL Configuration**:
-   - Site URL: your production URL (e.g. `https://larder.vercel.app`).
+   - Site URL: your production URL (e.g. `https://recipes.vercel.app`).
    - Redirect URLs: add `http://localhost:3000/auth/callback` and `https://<your-domain>/auth/callback`.
 5. **Project Settings → API**: copy the project URL and the publishable (or anon) key.
 
@@ -89,7 +89,7 @@ From January 12, 2027, Google bills cache *writes* on Gemini 4 at 1.25× the inp
 
 ## Idempotent video uploads
 
-The same video is uploaded to Gemini at most once. [`api/video.py`](api/video.py) names each upload after the video itself, `files/larder-<hash of site + video ID>`, so share links, short links and tracking parameters all map to the same file. Before downloading anything it looks that name up:
+The same video is uploaded to Gemini at most once. [`api/video.py`](api/video.py) names each upload after the video itself, `files/recipes-<hash of site + video ID>`, so share links, short links and tracking parameters all map to the same file. Before downloading anything it looks that name up:
 
 | Gemini has… | What happens |
 |---|---|

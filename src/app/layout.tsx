@@ -7,7 +7,7 @@ const courier = Courier_Prime({ variable: "--font-courier", subsets: ["latin"], 
 const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], weight: ["400", "500", "700"] });
 
 export const metadata: Metadata = {
-  title: "Larder",
+  title: "Recipes",
   description: "Your recipe box. Paste a TikTok, a reel or a link and get the recipe written down.",
 };
 

@@ -225,7 +225,7 @@ function Receipt({ state, isWeb, orderNo }: { state: State; isWeb: boolean; orde
 
   return (
     <div className="receipt" aria-label="Import progress">
-      <div className="center bold" style={{ letterSpacing: "0.12em" }}>LARDER KITCHEN</div>
+      <div className="center bold" style={{ letterSpacing: "0.12em" }}>RECIPE KITCHEN</div>
       <div className="center" style={{ fontSize: 12 }}>recipe pickup · order #{orderNo}</div>
       <div className="rule" />
       {lines.map(([label, m]) => (

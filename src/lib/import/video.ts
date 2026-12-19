@@ -8,7 +8,7 @@ export type VideoInfo = {
   webpage_url: string;
   file_uri: string | null;
   mime_type: string | null;
-  /** Gemini file name, derived from the video's ID: files/larder-<hash>. */
+  /** Gemini file name, derived from the video's ID: files/recipes-<hash>. */
   file_name: string | null;
   /** True if Gemini already had this video and nothing was downloaded. */
   reused: boolean;

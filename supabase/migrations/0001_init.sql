@@ -1,4 +1,4 @@
--- Larder v1 schema. Every row belongs to one user; row level security keeps
+-- Recipes v1 schema. Every row belongs to one user; row level security keeps
 -- each person's recipes and folders private to them.
 
 create table public.folders (

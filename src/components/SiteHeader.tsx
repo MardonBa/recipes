@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 export function SiteHeader({ children, backLink }: { children?: ReactNode; backLink?: boolean }) {
   return (
     <header className="site-header">
-      <Link href="/" className="wordmark">LARDER</Link>
+      <Link href="/" className="wordmark">RECIPES</Link>
       <nav aria-label="Main" className="site-nav">
         {backLink ? (
           <Link href="/">← recipes</Link>
