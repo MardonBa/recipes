@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useLayoutEffect, useRef, useState, useTransition, type ComponentProps } from "react";
 import { deleteRecipe, saveRecipe } from "@/app/actions";
 import type { DraftIngredient, Folder, RecipeInput, Step } from "@/lib/types";
 
@@ -92,7 +92,7 @@ export function RecipeForm({ initial, folders, recipeId, kicker, saveLabel = "sa
         {r.steps.map((s, i) => (
           <li key={i}>
             <div className="step-row">
-              <textarea className="step-text" aria-label={`Step ${i + 1}`} value={s.text} onChange={(e) => setStep(i, { text: e.target.value })} rows={2} />
+              <GrowingTextarea className="step-text" aria-label={`Step ${i + 1}`} value={s.text} onChange={(e) => setStep(i, { text: e.target.value })} rows={2} />
               <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
                 <label className="step-timer">
                   timer
@@ -138,4 +138,23 @@ export function RecipeForm({ initial, folders, recipeId, kicker, saveLabel = "sa
       )}
     </form>
   );
+}
+
+/** A textarea that grows to fit its text, so long steps are never clipped. */
+function GrowingTextarea(props: ComponentProps<"textarea"> & { value: string }) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.height = "auto";
+      el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+    };
+    fit();
+    // Width changes (window resize, fonts loading) re-wrap the text.
+    const observer = new ResizeObserver(fit);
+    observer.observe(el.parentElement ?? el);
+    return () => observer.disconnect();
+  }, [props.value]);
+  return <textarea ref={ref} {...props} />;
 }

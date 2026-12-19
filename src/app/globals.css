@@ -353,7 +353,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .step-rows { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 8px; }
 .step-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
 .step-text {
-  width: 100%; min-height: 64px; resize: vertical; border: 0; border-bottom: 1px dotted rgba(42, 33, 27, 0.35);
+  width: 100%; min-height: 64px; resize: none; overflow: hidden; border: 0; border-bottom: 1px dotted rgba(42, 33, 27, 0.35);
   background: transparent; padding: 4px; line-height: 1.5;
 }
 .step-timer { display: flex; align-items: center; gap: 4px; font-family: var(--type); font-size: 12px; }
